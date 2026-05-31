@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Bill Generated</h2>
+
+<p><strong>Total Storage:</strong> {{ bill.total_storage }} MB</p>
+
+<p><strong>Chargeable Storage:</strong> {{ bill.chargeable_storage }} MB</p>
+
+<p><strong>Amount:</strong> ₹{{ bill.amount }}</p>
+
+{% endblock %}

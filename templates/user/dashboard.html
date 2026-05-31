@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-3">User Dashboard</h2>
+
+<div class="alert alert-info">
+    Welcome, <strong>{{ current_user.username }}</strong>
+</div>
+
+<div class="mb-3">
+
+    <a href="/add-file" class="btn btn-success">
+        ➕ Add File
+    </a>
+
+    <a href="/generate-bill" class="btn btn-warning">
+         Generate Bill
+    </a>
+
+    <a href="/profile" class="btn btn-info">
+        👤 Profile
+    </a>
+    <a href="/bill-history" class="btn btn-dark">
+     Bill History
+</a>
+
+</div>
+
+<div class="card p-3 mb-3">
+    <h5>Total Storage Used</h5>
+    <h3>{{ total_storage }} MB</h3>
+</div>
+
+<hr>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Size (MB)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for file in files %}
+    <tr>
+        <td>{{ file.file_name }}</td>
+        <td>{{ file.file_type }}</td>
+        <td>{{ file.file_size }}</td>
+        <td>
+            <a href="/edit-file/{{ file.id }}" class="btn btn-warning btn-sm">Edit</a>
+            <a href="/delete-file/{{ file.id }}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% if files|length == 0 %}
+<div class="alert alert-secondary">
+    No files uploaded yet. Start by adding files.
+</div>
+{% endif %}
+
+{% endblock %}

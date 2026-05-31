@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Revenue Report</h2>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Bill ID</th>
+    <th>User ID</th>
+    <th>Storage</th>
+    <th>Amount</th>
+</tr>
+
+{% for bill in bills %}
+<tr>
+    <td>{{ bill.id }}</td>
+    <td>{{ bill.user_id }}</td>
+    <td>{{ bill.total_storage }}</td>
+    <td>₹{{ bill.amount }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

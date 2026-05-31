@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit File</h2>
+
+<form method="POST">
+
+    <input class="form-control mb-3"
+           name="file_name"
+           value="{{ file.file_name }}">
+
+    <input class="form-control mb-3"
+           name="file_type"
+           value="{{ file.file_type }}">
+
+    <input class="form-control mb-3"
+           name="file_size"
+           value="{{ file.file_size }}">
+
+    <button class="btn btn-primary">
+        Update
+    </button>
+
+</form>
+
+{% endblock %}

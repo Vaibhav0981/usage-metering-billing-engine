@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>All Files</h2>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Size</th>
+</tr>
+
+{% for file in files %}
+<tr>
+    <td>{{ file.id }}</td>
+    <td>{{ file.file_name }}</td>
+    <td>{{ file.file_type }}</td>
+    <td>{{ file.file_size }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

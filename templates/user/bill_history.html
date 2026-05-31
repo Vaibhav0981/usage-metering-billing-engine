@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Bill History</h2>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>ID</th>
+    <th>Total Storage</th>
+    <th>Chargeable</th>
+    <th>Amount</th>
+</tr>
+
+{% for bill in bills %}
+<tr>
+    <td>{{ bill.id }}</td>
+    <td>{{ bill.total_storage }}</td>
+    <td>{{ bill.chargeable_storage }}</td>
+    <td>₹{{ bill.amount }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% if bills|length == 0 %}
+<div class="alert alert-warning">
+    No bills generated yet.
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add File Metadata</h2>
+
+<form method="POST">
+
+    <input class="form-control mb-3"
+           name="file_name"
+           placeholder="File Name">
+
+    <input class="form-control mb-3"
+           name="file_type"
+           placeholder="File Type">
+
+    <input class="form-control mb-3"
+           name="file_size"
+           placeholder="File Size (MB)"
+           type="number"
+           step="0.01">
+
+    <button class="btn btn-success">
+        Save
+    </button>
+
+</form>
+
+{% endblock %}
